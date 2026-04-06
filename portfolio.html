@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duvuru Harshavardhan — Portfolio</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI',sans-serif; background:#0a0a0a; color:#fff; scroll-behavior:smooth; }
+
+    nav {
+      background:#111;
+      padding:16px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:100;
+      border-bottom:1px solid rgba(240,165,0,0.15);
+      flex-wrap:wrap;
+      gap:12px;
+    }
+    .nav-logo { color:#f0a500; font-size:22px; font-weight:bold; }
+    .nav-links { display:flex; gap:28px; flex-wrap:wrap; }
+    .nav-links a { color:#888; text-decoration:none; font-size:14px; transition:color 0.2s; }
+    .nav-links a:hover { color:#f0a500; }
+
+    section { padding:80px 40px; max-width:960px; margin:0 auto; }
+
+    .sec-title { font-size:34px; font-weight:bold; color:#fff; margin-bottom:8px; }
+    .sec-title span { color:#f0a500; }
+    .sec-line { width:50px; height:3px; background:#f0a500; border-radius:2px; margin-bottom:40px; }
+
+    /* HERO */
+    #home { text-align:center; padding-top:80px; padding-bottom:60px; }
+
+    .hero-photo-wrap {
+      width:180px; height:180px;
+      border-radius:50%;
+      border:4px solid #f0a500;
+      overflow:hidden;
+      margin:0 auto 28px;
+      box-shadow:0 0 40px rgba(240,165,0,0.3);
+    }
+    .hero-photo-wrap img { width:100%; height:100%; object-fit:cover; }
+
+    .hero-greeting { color:#f0a500; font-size:14px; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px; }
+    .hero-name { font-size:52px; font-weight:bold; color:#fff; margin-bottom:14px; line-height:1.2; }
+    .hero-name span { color:#f0a500; }
+    .hero-sub { color:#aaa; font-size:18px; margin-bottom:8px; }
+    .hero-sub2 { color:#555; font-size:14px; margin-bottom:32px; }
+
+    .hero-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+    .btn-gold { background:#f0a500; color:#000; padding:13px 30px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:14px; transition:background 0.2s; }
+    .btn-gold:hover { background:#c8860a; }
+    .btn-outline { border:1px solid #f0a500; color:#f0a500; padding:13px 30px; border-radius:8px; text-decoration:none; font-size:14px; transition:all 0.2s; }
+    .btn-outline:hover { background:rgba(240,165,0,0.1); }
+
+    /* ABOUT */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+    .about-text p { color:#aaa; font-size:15px; line-height:1.9; margin-bottom:16px; }
+    .about-info { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+    .info-item { background:#1a1a1a; padding:14px 16px; border-radius:8px; border-left:3px solid #f0a500; }
+    .info-label { color:#555; font-size:11px; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+    .info-value { color:#fff; font-size:13px; font-weight:500; }
+
+    .about-photo-box {
+      background:#111;
+      border-radius:16px;
+      padding:32px;
+      text-align:center;
+      border:1px solid rgba(240,165,0,0.15);
+    }
+    .about-photo-wrap {
+      width:160px; height:160px;
+      border-radius:50%;
+      border:3px solid #f0a500;
+      overflow:hidden;
+      margin:0 auto 16px;
+    }
+    .about-photo-wrap img { width:100%; height:100%; object-fit:cover; }
+    .about-photo-name { color:#f0a500; font-size:16px; font-weight:bold; }
+    .about-photo-sub { color:#888; font-size:13px; margin-top:6px; }
+    .about-photo-sub2 { color:#555; font-size:12px; margin-top:4px; }
+
+    /* SKILLS */
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:20px; }
+    .skill-card {
+      background:#1a1a1a;
+      border:1px solid rgba(240,165,0,0.1);
+      border-radius:12px;
+      padding:24px;
+      text-align:center;
+      transition:border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color:#f0a500; transform:translateY(-4px); }
+    .skill-icon { font-size:36px; margin-bottom:12px; }
+    .skill-name { color:#fff; font-weight:bold; font-size:14px; margin-bottom:6px; }
+    .skill-level { color:#555; font-size:12px; }
+
+    /* PROJECTS */
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+    .project-card {
+      background:#1a1a1a;
+      border:1px solid rgba(240,165,0,0.1);
+      border-radius:12px;
+      padding:28px;
+      transition:border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color:#f0a500; transform:translateY(-4px); }
+    .project-tag { background:rgba(240,165,0,0.12); color:#f0a500; font-size:11px; padding:4px 12px; border-radius:20px; display:inline-block; margin-bottom:14px; font-weight:bold; }
+    .project-title { color:#fff; font-size:17px; font-weight:bold; margin-bottom:10px; }
+    .project-desc { color:#888; font-size:13px; line-height:1.8; margin-bottom:18px; }
+    .project-link { color:#f0a500; text-decoration:none; font-size:13px; font-weight:bold; }
+    .project-link:hover { text-decoration:underline; }
+
+    .shuttle-banner {
+      background:#1a1200;
+      border:1px solid rgba(240,165,0,0.25);
+      border-radius:16px;
+      padding:28px 32px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:16px;
+      margin-top:32px;
+    }
+    .shuttle-banner h3 { color:#fff; font-size:18px; margin-bottom:6px; }
+    .shuttle-banner p { color:#888; font-size:13px; }
+    .shuttle-banner a { background:#f0a500; color:#000; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:bold; font-size:14px; transition:background 0.2s; white-space:nowrap; }
+    .shuttle-banner a:hover { background:#c8860a; }
+
+    /* CONTACT */
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+    .contact-intro { color:#aaa; font-size:15px; line-height:1.8; margin-bottom:28px; }
+    .contact-item { display:flex; align-items:flex-start; gap:14px; margin-bottom:20px; }
+    .contact-icon { font-size:22px; }
+    .c-label { color:#555; font-size:11px; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+    .c-value { color:#fff; font-size:14px; }
+    .c-value a { color:#f0a500; text-decoration:none; }
+    .c-value a:hover { text-decoration:underline; }
+
+    .HARSHAVARDHAN_form { display:flex; flex-direction:column; gap:14px; }
+    .HARSHAVARDHAN_form input,
+    .HARSHAVARDHAN_form textarea {
+      padding:13px 16px;
+      background:#1a1a1a;
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:8px;
+      color:#fff;
+      font-size:14px;
+      outline:none;
+      font-family:'Segoe UI',sans-serif;
+      transition:border-color 0.2s;
+    }
+    .HARSHAVARDHAN_form input:focus,
+    .HARSHAVARDHAN_form textarea:focus { border-color:#f0a500; }
+    .HARSHAVARDHAN_form textarea { resize:none; }
+    .HARSHAVARDHAN_form button {
+      background:#f0a500;
+      color:#000;
+      padding:13px;
+      border:none;
+      border-radius:8px;
+      font-size:15px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:background 0.2s;
+    }
+    .HARSHAVARDHAN_form button:hover { background:#c8860a; }
+    .form-success { color:#2ecc71; font-size:13px; display:none; text-align:center; padding:8px; background:rgba(46,204,113,0.08); border-radius:6px; }
+
+    footer {
+      text-align:center;
+      padding:36px;
+      border-top:1px solid rgba(240,165,0,0.1);
+      color:#555;
+      font-size:13px;
+      line-height:1.9;
+    }
+    footer strong { color:#f0a500; }
+    footer a { color:#f0a500; text-decoration:none; }
+
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:#0a0a0a; }
+    ::-webkit-scrollbar-thumb { background:#c8860a; border-radius:3px; }
+
+    @media(max-width:768px) {
+      .hero-name { font-size:36px; }
+      .about-grid { grid-template-columns:1fr; }
+      .contact-grid { grid-template-columns:1fr; }
+      nav { padding:16px 20px; }
+      section { padding:60px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Harsha.</div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-photo-wrap">
+    <img src="photo.jpg" alt="Duvuru Harshavardhan">
+  </div>
+  <p class="hero-greeting">Hello, I'm</p>
+  <h1 class="hero-name">Duvuru <span>Harsha</span>Vardhan</h1>
+  <p class="hero-sub">B.Tech CSE — Information Security | VIT Vellore</p>
+  <p class="hero-sub2">24BCI0010 · Aspiring SDE & Cybersecurity Engineer</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-gold">View My Projects</a>
+    <a href="#contact" class="btn-outline">Contact Me</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="sec-title">About <span>Me</span></h2>
+  <div class="sec-line"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a B.Tech Computer Science and Engineering student specializing in Information Security at VIT Vellore. I'm passionate about building secure, efficient software and solving real-world problems through code.</p>
+      <p>My background in C, C++, Java and cybersecurity gives me a strong foundation, while my growing skills in web development and DSA push me toward high-impact SDE and security-focused roles.</p>
+      <p>Long-term goal — build a successful tech career, support my family, and make an impact through meaningful projects like VIT Shuttle Tracker.</p>
+      <div class="about-info">
+        <div class="info-item"><div class="info-label">Name</div><div class="info-value">Duvuru Harshavardhan</div></div>
+        <div class="info-item"><div class="info-label">Reg No</div><div class="info-value">24BCI0010</div></div>
+        <div class="info-item"><div class="info-label">College</div><div class="info-value">VIT Vellore</div></div>
+        <div class="info-item"><div class="info-label">CGPA</div><div class="info-value">8.39</div></div>
+        <div class="info-item"><div class="info-label">Specialization</div><div class="info-value">Information Security</div></div>
+        <div class="info-item"><div class="info-label">Location</div><div class="info-value">Vellore, TN</div></div>
+      </div>
+    </div>
+    <div class="about-photo-box">
+      <div class="about-photo-wrap">
+        <img src="photo.jpg" alt="Duvuru Harshavardhan">
+      </div>
+      <p class="about-photo-name">Duvuru Harshavardhan</p>
+      <p class="about-photo-sub">CSE — Information Security</p>
+      <p class="about-photo-sub2">VIT Vellore, Tamil Nadu</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="sec-title">My <span>Skills</span></h2>
+  <div class="sec-line"></div>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon">⚙️</div><div class="skill-name">C / C++</div><div class="skill-level">Proficient</div></div>
+    <div class="skill-card"><div class="skill-icon">☕</div><div class="skill-name">Java</div><div class="skill-level">Proficient</div></div>
+    <div class="skill-card"><div class="skill-icon">🔐</div><div class="skill-name">Cybersecurity</div><div class="skill-level">Specialization</div></div>
+    <div class="skill-card"><div class="skill-icon">🌐</div><div class="skill-name">HTML / CSS</div><div class="skill-level">Intermediate</div></div>
+    <div class="skill-card"><div class="skill-icon">⚡</div><div class="skill-name">JavaScript</div><div class="skill-level">Intermediate</div></div>
+    <div class="skill-card"><div class="skill-icon">⚛️</div><div class="skill-name">React JS</div><div class="skill-level">Learning</div></div>
+    <div class="skill-card"><div class="skill-icon">🧠</div><div class="skill-name">DSA</div><div class="skill-level">Striver A2Z</div></div>
+    <div class="skill-card"><div class="skill-icon">🐍</div><div class="skill-name">Python</div><div class="skill-level">Beginner</div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="sec-title">My <span>Projects</span></h2>
+  <div class="sec-line"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="project-tag">React JS</span>
+      <h3 class="project-title">🚌 VIT Shuttle Tracker</h3>
+      <p class="project-desc">Real-time shuttle tracking for VIT Vellore students. Features live clock, next bus countdown, seat filters, favorites, schedule view, dark/light mode and peak hours alerts.</p>
+      <a href="index.html" class="project-link" target="_blank">View Project →</a>
+    </div>
+    <div class="project-card">
+      <span class="project-tag">C++</span>
+      <h3 class="project-title">📦 Knapsack Ad Budget Optimizer</h3>
+      <p class="project-desc">Dynamic programming solution to optimize ad budget allocation using the 0/1 Knapsack algorithm with full IEEE-style documentation.</p>
+      <a href="#" class="project-link">View Project →</a>
+    </div>
+    <div class="project-card">
+      <span class="project-tag">C</span>
+      <h3 class="project-title">🔗 Ford-Fulkerson Max Flow</h3>
+      <p class="project-desc">Ford-Fulkerson Maximum Flow algorithm using DFS-based stack on a 6-node CLRS graph achieving max flow of 23.</p>
+      <a href="#" class="project-link">View Project →</a>
+    </div>
+  </div>
+  <div class="shuttle-banner">
+    <div>
+      <h3>🚌 Try VIT Shuttle Tracker</h3>
+      <p>Live bus availability, seat status and next bus countdown</p>
+    </div>
+    <a href="index.html" target="_blank">Launch App →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="sec-title">Contact <span>Me</span></h2>
+  <div class="sec-line"></div>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">Open to internships, collaborations and project opportunities. Feel free to reach out!</p>
+      <div class="contact-item">
+        <span class="contact-icon">💼</span>
+        <div><div class="c-label">LinkedIn</div><div class="c-value"><a href="https://linkedin.com/in/harshavardhan-duvvuru-452378326" target="_blank">harshavardhan-duvvuru</a></div></div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🎓</span>
+        <div><div class="c-label">College</div><div class="c-value">VIT Vellore — B.Tech CSE (InfoSec)</div></div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div><div class="c-label">Location</div><div class="c-value">Vellore, Tamil Nadu, India</div></div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🆔</span>
+        <div><div class="c-label">Reg No</div><div class="c-value">24BCI0010</div></div>
+      </div>
+    </div>
+    <form class="HARSHAVARDHAN_form" onsubmit="HARSHAVARDHAN_24BCI0010_submit(event)">
+      <input type="text" id="HARSHAVARDHAN_name" placeholder="Your Name" required>
+      <input type="email" id="HARSHAVARDHAN_email" placeholder="Your Email" required>
+      <input type="text" id="HARSHAVARDHAN_subject" placeholder="Subject">
+      <textarea id="HARSHAVARDHAN_msg" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+      <div class="form-success" id="HARSHAVARDHAN_success">✅ Message sent successfully!</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & Built by <strong>Duvuru Harshavardhan</strong></p>
+  <p>24BCI0010 · BCSE203E — Web Programming · L1+L2+L29+L30 · VIT Vellore</p>
+  <p style="margin-top:12px;">
+    <a href="index.html" target="_blank">🚌 Shuttle Tracker</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="https://linkedin.com/in/harshavardhan-duvvuru-452378326" target="_blank">💼 LinkedIn</a>
+  </p>
+</footer>
+
+<script>
+  function HARSHAVARDHAN_24BCI0010_submit(e) {
+    e.preventDefault();
+    const HARSHAVARDHAN_n = document.getElementById('HARSHAVARDHAN_name').value;
+    const HARSHAVARDHAN_e = document.getElementById('HARSHAVARDHAN_email').value;
+    const HARSHAVARDHAN_m = document.getElementById('HARSHAVARDHAN_msg').value;
+    console.log('24BCI0010 Duvuru Harshavardhan - Form:', { name: HARSHAVARDHAN_n, email: HARSHAVARDHAN_e, message: HARSHAVARDHAN_m });
+    const HARSHAVARDHAN_s = document.getElementById('HARSHAVARDHAN_success');
+    HARSHAVARDHAN_s.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { HARSHAVARDHAN_s.style.display = 'none'; }, 4000);
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      const HARSHAVARDHAN_t = document.querySelector(this.getAttribute('href'));
+      if (HARSHAVARDHAN_t) HARSHAVARDHAN_t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  window.addEventListener('scroll', function() {
+    const HARSHAVARDHAN_secs = document.querySelectorAll('section');
+    const HARSHAVARDHAN_links = document.querySelectorAll('.nav-links a');
+    let HARSHAVARDHAN_cur = '';
+    HARSHAVARDHAN_secs.forEach(s => { if (window.scrollY >= s.offsetTop - 80) HARSHAVARDHAN_cur = s.id; });
+    HARSHAVARDHAN_links.forEach(l => {
+      l.style.color = '#888';
+      if (l.getAttribute('href') === '#' + HARSHAVARDHAN_cur) l.style.color = '#f0a500';
+    });
+  });
+</script>
+</body>
+</html>
